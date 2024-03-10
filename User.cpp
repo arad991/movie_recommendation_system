@@ -6,7 +6,8 @@
 
 // implement your cpp code here
 
-User::User (const std::string &userName, const rank_map &rank_map, std::shared_ptr<RecommendationSystem> &rs)
+User::User (const std::string &userName, const rank_map &rank_map,
+            std::shared_ptr<RecommendationSystem> &rs)
 {
     this->userName = userName;
     this->rankMap = rank_map;
@@ -21,8 +22,8 @@ std::string User::get_name() const {
 void User::add_movie_to_rs(const std::string &name, int year,
                      const std::vector<double> &features,
                      double rate) {
-  sp_movie currentMovie = rs->add_movie (name,year,features);
-  rankMap[currentMovie] = rate;
+  sp_movie current_movie = rs->add_movie (name,year,features);
+  rankMap[current_movie] = rate;
 }
 
 sp_movie User::get_recommendation_by_content () const

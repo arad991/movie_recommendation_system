@@ -60,7 +60,7 @@ sp_movie RecommendationSystem::recommend_by_content (const User& user)
       auto not_recommended_vec = rs_db[tuple.first];
       double similar = multiply_vectors\
  (normalized_vec, not_recommended_vec) / (calculate_norm (normalized_vec)
-                                          * calculate_norm (not_recommended_vec));
+                              * calculate_norm (not_recommended_vec));
       if (max < similar)
       {
         max = similar;

@@ -122,7 +122,8 @@ public:
 
 
     /**
-     * Predict a user rating for a movie given argument using item cf procedure with k most similar movies.
+     * Predict a user rating for a movie given argument
+     * using item cf procedure with k most similar movies.
      * @param user_rankings: ranking to use
      * @param movie: movie to predict
      * @param k:
