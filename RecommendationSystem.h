@@ -102,11 +102,13 @@ public:
      * @param features features for movie
      * @return shared pointer for movie in system
      */
-	sp_movie add_movie(const std::string& name,int year,const std::vector<double>& features);
+	sp_movie add_movie(const std::string& name,int year,
+                       const std::vector<double>& features);
 
 
     /**
-     * a function that calculates the movie with highest score based on movie features
+     * a function that calculates the movie with
+     * highest score based on movie features
      * @param ranks user ranking to use for algorithm
      * @return shared pointer to movie in system
      */
