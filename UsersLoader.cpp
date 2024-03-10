@@ -7,10 +7,10 @@
 
 std::vector<User>
 UsersLoader::create_users
-(const std::string &users_file_path, /*ptr_type*/ rs)
+(const std::string &users_file_path, std::unique_ptr<RecommendationSystem> rs)
 noexcept(false)
 {
-    /* different but still smart ptr_type*/ s_rs = /* use std::move*/
+    std::shared_ptr<RecommendationSystem> s_rs = std::move(rs);
     std::ifstream in_file;
     std::vector<User> users;
     in_file.open(users_file_path);

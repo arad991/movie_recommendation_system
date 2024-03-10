@@ -3,6 +3,7 @@
 #define INC_23B_C_C__EX5_MOVIE_H
 
 #include <iostream>
+#include <utility>
 #include <vector>
 #include <memory>
 
@@ -24,6 +25,9 @@ bool sp_movie_equal(const sp_movie& m1,const sp_movie& m2);
 
 class Movie
 {
+ private:
+  std::string name;
+  int year;
    
 public:
     /**
@@ -31,19 +35,19 @@ public:
      * @param name: name of movie
      * @param year: year it was made
      */
-    Movie(const std::string& name, int year);
+    Movie(const std::string&  name, int year) : name(name), year(year) {}
 
     /**
      * returns the name of the movie
      * @return const ref to name of movie
      */
-    //TODO get_name();
+   std::string get_name() const;
 
     /**
      * returns the year the movie was made
      * @return year movie was made
      */
-    //TODO get_year();
+    int get_year() const;
 
 	/**
      * operator< for two movies
@@ -51,14 +55,14 @@ public:
      * @param lhs: left hand side
      * @return returns true if (lhs.year) < rhs.year or (rhs.year == lhs.year & lhs.name < rhs.name) else return false
      */
-    //TODO operator<;
+    friend bool operator< (const Movie &lhs ,const Movie &rhs) ;
 
     /**
      * operator<< for movie
      * @param os ostream to output info with
      * @param movie movie to output
      */
-    // TODO operator<<;
+    friend std::ostream& operator<<(std::ostream& os, const Movie& movie);
 };
 
 

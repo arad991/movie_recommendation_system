@@ -24,3 +24,28 @@ std::size_t sp_movie_hash(const sp_movie& movie){
 bool sp_movie_equal(const sp_movie& m1,const sp_movie& m2){
     return !(*m1 < *m2) && !(*m2 < *m1);
 }
+
+std::string Movie::get_name () const
+{
+  return name;
+}
+
+int Movie::get_year () const
+{
+  return year;
+}
+
+bool operator< (const Movie &lhs ,const Movie &rhs)
+{
+  if (lhs.year < rhs.year)
+  {
+    return true;
+  }
+  return lhs.name < rhs.name && lhs.year == rhs.year;
+}
+
+std::ostream& operator<<(std::ostream& os, const Movie& movie)
+{
+  os << movie.name << " (" << movie.year << ")" << std::endl;
+  return os;
+}

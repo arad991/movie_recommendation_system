@@ -1,6 +1,3 @@
-//
-// Created on 2/20/2022.
-//
 
 #ifndef USER_H
 #define USER_H
@@ -15,17 +12,21 @@ typedef std::unordered_map<sp_movie, double, hash_func,equal_func> rank_map;
 
 class User
 {
+ private:
+  std::string userName;
+  rank_map rankMap;
+  std::shared_ptr<RecommendationSystem> rs;
 public:
 	/**
 	 * Constructor for the class
 	 */
-	// TODO User() this constructor can be implemented however you want
-
+    User (const std::string &userName, const rank_map &rank_map,
+          std::shared_ptr<RecommendationSystem> &rs);
 	/**
 	 * a getter for the user's name
 	 * @return the username
 	 */
-	// TODO get_name()
+    std::string get_name() const;
 
 	/**
 	 * function for adding a movie to the DB
@@ -43,8 +44,7 @@ public:
      * a getter for the ranks map
      * @return
      */
-    // TODO get_ranks()
-
+    rank_map get_ranks () const;
 	/**
 	 * returns a recommendation according to the movie's content
 	 * @return recommendation
@@ -73,7 +73,7 @@ public:
 	 * @param user the user
 	 * @return output stream
 	 */
-	// TODO &operator<<
+    friend std::ostream &operator<<(std::ostream &os, const User &user);
 };
 
 
