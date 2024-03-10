@@ -113,7 +113,8 @@ public:
 	sp_movie recommend_by_content(const User& user);
 
     /**
-     * a function that calculates the movie with highest predicted score based on ranking of other movies
+     * a function that calculates the
+     * movie with highest predicted score based on ranking of other movies
      * @param ranks user ranking to use for algorithm
      * @param k
      * @return shared pointer to movie in system
